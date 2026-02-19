@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>כרטיסיות</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background:#f6f7fb; color:#111; direction: rtl; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 18px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    h1 { font-size: 18px; margin: 0; }
+    .pill { background:#e9eaf2; padding:8px 10px; border-radius: 999px; font-size: 13px; }
+    .card {
+      margin-top: 14px;
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      min-height: 210px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap: 10px;
+      text-align: right;
+      cursor: pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .05s ease;
+    }
+    .card:active { transform: scale(0.995); }
+    .label { font-size: 12px; opacity:.65; text-transform:uppercase; letter-spacing:.08em; }
+    .text { font-size: 22px; line-height: 1.35; white-space: pre-wrap; unicode-bidi: plaintext; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #111;
+      color: white;
+      cursor:pointer;
+      font-weight: 600;
+    }
+    button.secondary { background:#e9eaf2; color:#111; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .hint { font-size: 13px; opacity:.75; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>כרטיסיות</h1>
+      <span class="pill" id="status">—</span>
+    </div>
+
+    <div class="card" id="card" title="לחצו כדי להפוך">
+      <div class="label" id="sideLabel">שאלה</div>
+      <div class="text" id="sideText">—</div>
+      <div class="hint" id="tapHint">לחצו על הכרטיס כדי להפוך</div>
+    </div>
+
+    <div class="row">
+      <button class="secondary" id="skipBtn">דלג</button>
+      <button class="secondary" id="resetBtn">איפוס (מערבב)</button>
+    </div>
+  </div>
+
+  <script id="deck" type="application/json">
+[
+  {"q":"תארו בעיות במערכת מידע ידנית.","a":"טעויות אנוש, איטיות, קושי בגישה למידע, אחסון פיזי."},
+  {"q":"מה הם מאפיינים של מידע?","a":"דיוק, רלוונטיות, עמידה בזמנים, שלמות, מהימנות."},
+  {"q":"מה ההבדל בין נתונים לבין מידע?","a":"נתונים הם נתונים גולמיים; מידע הוא נתונים מעובדים בעלי משמעות ושימוש."},
+  {"q":"מה ההבדל בין מחלקה לבין אובייקט?","a":"מחלקה היא תבנית ליצירת אובייקט; האובייקט הוא מופע של המחלקה."},
+  {"q":"מה הם מאפיינים של אובייקט? / מה זה אובייקט? מה מאפיין אובייקט?","a":"אובייקט הוא מופע של מחלקה. מאפייניו כוללים תכונות (מאפיינים), מצב, התנהגות, ולעיתים גם זהות."},
+  {"q":"מה זה מחלקה?","a":"תבנית ליצירת אובייקט; מגדירה תכונות ופעולות."},
+  {"q":"מה מתארת דיאגרמת הקשר (Context Diagram)?","a":"דיאגרמת הקשר מציגה את גבולות המערכת ואת האינטראקציות שלה עם גורמים חיצוניים."},
+  {"q":"מה מתארת ERD?","a":"מתארת את הקשרים בין ישויות במערכת מסד נתונים."},
+  {"q":"מה מתארת דיאגרמת DFD?","a":"מתארת את זרימת הנתונים במערכת דרך תהליכים, מאגרי נתונים ויחסי קלט/פלט."},
+  {"q":"מה הבדל בין ERD ו-DFD?","a":"DFD מתמקד בזרימת נתונים במערכת. ERD מתאר קשרים בין ישויות במסד נתונים."},
+  {"q":"מה ההבדל בין ישות ב-ERD לבין ישות ב-DFD?","a":"ERD – ישות היא אובייקט במסד נתונים (עם מאפיינים וקשרים); DFD – ישות היא גורם חיצוני למערכת שמחליף איתה נתונים."},
+  {"q":"מה ההבדל בין DFD לבין דיאגרמת נסיבות שימוש (Use Case Diagram)?","a":"DFD מתאר את זרימת הנתונים ותהליכי העיבוד במערכת. Use Case מתאר את האינטראקציות בין המשתמשים למערכת."},
+  {"q":"מה מתארת דיאגרמת רצף (Sequence Diagram)?","a":"מתארת את האינטראקציות בין אובייקטים במערכת לאורך זמן."},
+  {"q":"אפיינו רמה תפעולית של משתמש במערכת מידע.","a":"מבצע פעולות יומיומיות במערכת (כמו הזנת נתונים); עובד מול ממשק פשוט."},
+  {"q":"אפיינו רמה ניהולית של משתמש במערכת מידע.","a":"מנתח נתונים ומקבל החלטות לטווח בינוני; משתמש בדוחות וממשקים מתקדמים."},
+  {"q":"אפיינו רמה אסטרטגית של משתמש במערכת מידע.","a":"מקבל החלטות לטווח ארוך; מתמקד בתכנון עתידי ובמדיניות כללית."},
+  {"q":"מה ההבדל בין תרשים נסיבות שימוש ותרשים רצף?","a":"תרשים רצף: אינטראקציות בין אובייקטים לאורך זמן. Use Case: אינטראקציות בין משתמשים למערכת."},
+  {"q":"מה הם מאפיינים של שלב ייזום של מערכת מידע?","a":"זיהוי צורך, הגדרת מטרות."},
+  {"q":"מה הם מאפיינים של שלב ניתוח של מערכת מידע?","a":"איסוף דרישות, הגדרת צרכים."},
+  {"q":"מה הם מאפיינים של שלב עיצוב של מערכת מידע?","a":"תכנון מבנה ופעולות המערכת."},
+  {"q":"מה הם מאפיינים של שלב תכנות של מערכת מידע?","a":"כתיבת קוד ובדיקה."},
+  {"q":"מה הם מאפיינים של שלב תפעול של מערכת מידע?","a":"התקנה, תחזוקה, עדכונים."},
+  {"q":"מה ההבדל בין שלב ייזום מערכת מידע לבין שלב הניתוח של מערכת מידע?","a":"ייזום – זיהוי צורך; ניתוח – איסוף דרישות."},
+  {"q":"מה ההבדל בין שלב הניתוח מערכת מידע לבין שלב העיצוב של מערכת מידע?","a":"ניתוח – הבנת צרכים; עיצוב – תכנון פתרונות."},
+  {"q":"מה ההבדל בין שלב העיצוב מערכת מידע לבין שלב התכנות של מערכת מידע?","a":"עיצוב – תכנון; תכנות – יישום בפועל."},
+  {"q":"מה ההבדל בין שלב התכנות מערכת מידע לבין שלב התפעול והאחזקה של מערכת מידע?","a":"תכנות – כתיבה ובדיקה; תפעול – תחזוקה ושימוש."},
+  {"q":"מה מתארת דיאגרמת נסיבות שימוש (Use Case Diagram)?","a":"מתארת את האינטראקציות בין המשתמשים למערכת."},
+  {"q":"מה תפקיד של מסמך נסיבות שימוש (Use Case Document)?","a":"לתאר את תרחישי השימוש במערכת, כולל פעולות המשתמש, תגובות המערכת ותנאי הצלחה/כישלון."},
+  {"q":"מה יכול להיות שחקן (Actor) בתרשים נסיבות שימוש?","a":"משתמש, מערכת חיצונית (כמו PayPal)."},
+  {"q":"מה ההבדל בין ישות בתרשים DFD לבין שחקן בתרשים Use Case?","a":"DFD – ישות חיצונית היא מקור/יעד של זרימת נתונים; Use Case – שחקן הוא משתמש/מערכת חיצונית שמבצעים פעולות מול המערכת."},
+  {"q":"מה מתארת דיאגרמת פעילות (Activity Diagram)?","a":"מציגה את זרימת הפעולות בתוך תהליך."},
+  {"q":"מה הבדל בין תרשים נסיבות שימוש ודיאגרמת פעילויות?","a":"Activity Diagram – זרימת פעולות בתהליך; Use Case – אינטראקציות משתמשים-מערכת."},
+  {"q":"מה הבדל בין תרשים פעילויות ותרשים DFD?","a":"DFD – זרימת נתונים; Activity – זרימת פעולות."},
+  {"q":"מה הבדל בין תרשים רצף ותרשים פעילויות?","a":"פעילות – זרימת פעולות; רצף – אינטראקציות בין אובייקטים לאורך זמן."},
+  {"q":"מה מתאר תרשים מחלקות (Class Diagram)?","a":"מתאר מחלקות, תכונות, פעולות ויחסים ביניהן."},
+  {"q":"תאר סימולים שימושיים בתרשים מחלקות (Class Diagram).","a":"מחלקה – מלבן מחולק לשלושה חלקים (מזהה/שם, תכונות, פעולות/מתודות). יחס – קו מחבר. ריבוי – מספר בקצה הקו."},
+  {"q":"תאר יחסים בין מחלקות בתרשים מחלקות – יחס, ריבוי, תפקיד.","a":"יחס: מתאר קשר בין מחלקות (למשל “יש-לו”, “מורכב-מ”). ריבוי: כמה מופעים מקושרים. תפקיד: תפקיד המחלקה בקשר."},
+  {"q":"מה הבדל בין תרשים מחלקות לתרשים נסיבות שימוש?","a":"תרשים מחלקות מתאר מבנה לוגי של המערכת; Use Case מתאר אינטראקציה בין משתמש למערכת."},
+  {"q":"מה משותף בין תרשים נסיבות שימוש ותרשים פעילויות?","a":"שניהם מתארים תהליכי עבודה/זרימה במערכת, ומתייחסים לפעולות בהקשר שימוש."},
+  {"q":"מה מתאר תרשים פריסה (Deployment Diagram)?","a":"מתאר את הפריסה הפיזית של רכיבי המערכת (שרתים, תחנות עבודה) וכיצד הם מתקשרים."},
+  {"q":"מה ההבדל בין תרשים מחלקות לבין תרשים פריסה?","a":"תרשים מחלקות – מבנה לוגי; תרשים פריסה – מימוש/פריסה פיזית."}
+]
+  </script>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Fisher–Yates shuffle
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const baseDeck = JSON.parse($("deck").textContent.trim());
+    let deck = [];
+    let i = 0;
+    let showingAnswer = false;
+
+    function resetAll() {
+      deck = shuffle(baseDeck.slice()); // reshuffle every reset
+      i = 0;
+      showingAnswer = false;
+      render();
+    }
+
+    function render() {
+      const total = deck.length;
+
+      if (i >= total) {
+        $("sideLabel").textContent = "סיום";
+        $("sideText").textContent = "סיימתם את כל הכרטיסיות 🎉\nלחצו איפוס כדי לערבב ולהתחיל מחדש.";
+        $("status").textContent = `סיום • ${total}/${total}`;
+        $("skipBtn").disabled = true;
+        $("tapHint").textContent = "";
+        return;
+      }
+
+      $("skipBtn").disabled = false;
+      $("status").textContent = `כרטיס ${i + 1} מתוך ${total}`;
+
+      const card = deck[i];
+      if (showingAnswer) {
+        $("sideLabel").textContent = "תשובה";
+        $("sideText").textContent = card.a || "(אין תשובה)";
+        $("tapHint").textContent = "לחצו על הכרטיס כדי לחזור לשאלה";
+      } else {
+        $("sideLabel").textContent = "שאלה";
+        $("sideText").textContent = card.q;
+        $("tapHint").textContent = "לחצו על הכרטיס כדי לראות תשובה";
+      }
+    }
+
+    function flip() {
+      if (i >= deck.length) return;
+      showingAnswer = !showingAnswer;
+      render();
+    }
+
+    function skip() {
+      if (i >= deck.length) return;
+      i++;
+      showingAnswer = false;
+      render();
+    }
+
+    $("card").addEventListener("click", flip);
+    $("skipBtn").addEventListener("click", skip);
+    $("resetBtn").addEventListener("click", resetAll);
+
+    // Start randomized on load
+    resetAll();
+  </script>
+</body>
+</html>
